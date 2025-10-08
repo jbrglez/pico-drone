@@ -1,0 +1,13 @@
+.program VGA_RGB
+.origin 20
+
+.wrap_target
+	wait 0 IRQ 3
+	wait 1 IRQ 2
+	wait 0 IRQ 3 [3]
+mark:
+	out PINS 4
+	jmp X-- mark
+	mov PINS NULL
+	mov X Y
+.wrap

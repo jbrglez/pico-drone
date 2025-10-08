@@ -1,0 +1,34 @@
+.program VGA_sync
+
+
+.wrap_target
+
+	irq set   0 rel
+	irq clear 0 rel
+	irq clear 2 rel
+
+	out PINS, 1
+	out X, 31
+mark_1:
+	jmp X-- mark_1
+
+
+	irq set 2 rel
+
+	out PINS, 1
+	out X, 31
+mark_2:
+	jmp X-- mark_2
+
+	out PINS, 1
+	out X, 31
+mark_3:
+	jmp X-- mark_3
+
+	out PINS, 1
+	out X, 31
+mark_4:
+	jmp X-- mark_4
+
+
+.wrap
